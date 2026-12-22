@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JStudio</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header id="top">
+        <div class="song"><b id="title"></b><span id="mkey"></span><span id="mgenre"></span></div>
+        <div class="transport">
+          <button class="tb" id="play" title="Play  Space"><svg width="11" height="11" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="currentColor" /></svg></button>
+          <button class="tb" id="stop" title="Stop  ⌘."><svg width="10" height="10" viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" fill="currentColor" /></svg></button>
+          <div class="bpm" id="bpm" tabindex="0" title="setcpm"><span id="bpmv"></span><small class="cap">bpm</small></div>
+          <div class="pos"><span id="posv">1:1:1</span></div>
+          <div class="health" id="health">late 0 · drop 0</div>
+        </div>
+        <div class="keysgrp">
+          <button class="tbtn cap" id="keysbtn" title="Computer keys  ⇧⌘K">Keys</button>
+          <span id="octv" title="Octave  Z X"></span>
+          <button class="tbtn cap" id="recbtn" title="Record  F9"><i></i>Rec</button>
+        </div>
+      </header>
+      <aside id="left" class="panel">
+        <div class="ph-head"><span class="cap">Tracks</span><span class="r" id="tcount"></span></div>
+        <div id="tracks" tabindex="0"></div>
+      </aside>
+      <main id="mid">
+        <section id="centre" class="panel">
+          <div class="ph-head"><span class="file" id="file"></span><span class="r" id="cursor"></span></div>
+          <div id="editor"></div>
+        </section>
+        <section id="detail" class="panel" tabindex="0">
+          <div class="ph-head tabs">
+            <button data-tab="device"><i class="chip" id="dchip"></i><span class="cap">Device</span></button>
+            <button data-tab="keys"><span class="cap">Keys</span></button>
+            <div id="dright"></div>
+          </div>
+          <div id="dbody"></div>
+        </section>
+      </main>
+      <footer id="status">
+        <span class="k"><kbd>Space</kbd><span class="cap">Play</span></span>
+        <span class="k"><kbd>⌘↵</kbd><span class="cap">Run</span></span>
+        <span class="k"><kbd>⌘O</kbd><span class="cap">Open</span></span>
+        <span class="k"><kbd>⌘N</kbd><span class="cap">New</span></span>
+        <span class="k"><kbd>⌘S</kbd><span class="cap">Save</span></span>
+        <span class="k"><kbd>Tab</kbd><span class="cap">Panels</span></span>
+        <span id="stp"></span>
+      </footer>
+    </div>
+    <div id="pal" hidden><div class="pal-box"><div class="pal-in"><span>&gt;</span><input id="palq" spellcheck="false" autocomplete="off" /></div><div id="pallist"></div></div></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Only the main JStudio window can call these commands.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "allow-list-songs",
+    "allow-open-song",
+    "allow-save-song",
+    "allow-save-draft",
+    "allow-create-song",
+    "allow-list-genres",
+    "allow-parse-header",
+    "allow-record-playback",
+    "allow-app-ready",
+    "allow-midi-inputs"
+  ]
+}

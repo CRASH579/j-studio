@@ -1,0 +1,19 @@
+# Hip-hop / lo-fi.
+name = "hiphop"
+bpm = [70, 95]
+tracks = ["drums", "bass", "keys"]
+key_min_share = 0.9
+block_bars = 8
+min_distinct = 2
+lufs = [-16.0, -8.0]
+true_peak_max_db = -1.0
+
+[density] # note onsets per bar, median over all bars
+drums = [4, 24]
+bass = [1, 12]
+keys = [1, 12]
+
+[starter] # track -> snippet id in ide/snippets.toml, used by ⌘N
+drums = "beat-boombap"
+bass = "bass-root"
+keys = "chords-epiano"

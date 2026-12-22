@@ -1,0 +1,348 @@
+# Snippets include the starter lines used by each genre template. Groups keep file order.
+#   kind = "song"   New song: genre picker, header, setcpm, one starter line per template track
+#   kind = "track"  a new named line `<track>: <body>` after the cursor's statement (label numbered if taken)
+#   kind = "method" `.fn(args)` appended to the end of the cursor's track, else at the cursor
+#   kind = "expr"   at the cursor (mini-notation pieces, arguments)
+# Fields in body: ${1:default} is tab stop 1 with its default text. `doc` names a strudel/doc.json entry.
+# Starter lines are written in C minor; "New song" writes `@key C minor` to match.
+
+[[snippet]]
+id = "new-song"
+group = "Song"
+label = "New song"
+kind = "song"
+
+[[snippet]]
+id = "tempo"
+group = "Song"
+label = "Tempo"
+kind = "expr"
+body = 'setcpm(${1:120}/4)'
+doc = "setcpm"
+
+[[snippet]]
+id = "kick-4"
+group = "Drums"
+label = "Kick 4/4"
+kind = "track"
+track = "kick"
+body = 's("${1:bd*4}").bank("${2:RolandTR909}")'
+doc = "s"
+
+[[snippet]]
+id = "snare-24"
+group = "Drums"
+label = "Snare on 2 & 4"
+kind = "track"
+track = "snare"
+body = 's("${1:~ sd ~ sd}").bank("${2:RolandTR909}")'
+doc = "s"
+
+[[snippet]]
+id = "hats-offbeat"
+group = "Drums"
+label = "Off-beat hats"
+kind = "track"
+track = "hats"
+body = 's("${1:[~ hh]*4}").bank("${2:RolandTR909}").gain(${3:.6})'
+doc = "s"
+
+[[snippet]]
+id = "hats-16"
+group = "Drums"
+label = "16th hats"
+kind = "track"
+track = "hats"
+body = 's("${1:hh*16}").bank("${2:RolandTR909}").gain(${3:.5})'
+doc = "s"
+
+[[snippet]]
+id = "open-hat"
+group = "Drums"
+label = "Open hat"
+kind = "track"
+track = "openhat"
+body = 's("${1:[~ oh]*2}").bank("${2:RolandTR909}").gain(${3:.5})'
+doc = "s"
+
+[[snippet]]
+id = "beat-dnb"
+group = "Drums"
+label = "Two-step DnB beat"
+kind = "track"
+track = "drums"
+body = 's("${1:bd ~ ~ ~ sd ~ ~ ~ ~ ~ bd ~ sd ~ ~ ~, hh*8}").bank("${2:RolandTR909}")'
+doc = "s"
+
+[[snippet]]
+id = "beat-boombap"
+group = "Drums"
+label = "Boom-bap beat"
+kind = "track"
+track = "drums"
+body = 's("${1:bd ~ [~ bd] ~, ~ sd ~ sd, hh*8}").bank("${2:RolandTR808}")'
+doc = "s"
+
+[[snippet]]
+id = "bank"
+group = "Drums"
+label = "Drum machine"
+kind = "method"
+body = '.bank("${1:RolandTR808}")'
+doc = "bank"
+
+[[snippet]]
+id = "bass-root"
+group = "Bass & melody"
+label = "Root bass line"
+kind = "track"
+track = "bass"
+body = 'note("${1:<c2 c2 eb2 g1>*2}").s("${2:sawtooth}").lpf(${3:600})'
+doc = "note"
+
+[[snippet]]
+id = "melody-scale"
+group = "Bass & melody"
+label = "Scale melody"
+kind = "track"
+track = "melody"
+body = 'n("${1:0 2 4 <3 5> 4 2}").scale("${2:C4:minor}").s("${3:triangle}")'
+doc = "scale"
+
+[[snippet]]
+id = "arp"
+group = "Bass & melody"
+label = "Arpeggio"
+kind = "track"
+track = "arp"
+body = 'note("${1:<[c3,eb3,g3] [ab2,c3,eb3]>}").arp("${2:0 1 2 1 0 1 2 1}").s("${3:triangle}")'
+doc = "arp"
+
+[[snippet]]
+id = "chords-epiano"
+group = "Chords & pads"
+label = "Chords"
+kind = "track"
+track = "chords"
+body = 'chord("${1:<Cm7 Ab^7 Eb^7 Bb7>}").voicing().s("${2:gm_epiano1}").room(${3:.4})'
+doc = "voicing"
+
+[[snippet]]
+id = "pad-supersaw"
+group = "Chords & pads"
+label = "Supersaw pad"
+kind = "track"
+track = "pad"
+body = 'note("${1:<[c3,eb3,g3,bb3] [ab2,c3,eb3,g3]>}").s("supersaw").attack(${2:1}).release(${3:2}).lpf(${4:1800}).gain(${5:.5})'
+doc = "attack"
+
+[[snippet]]
+id = "mini-repeat"
+group = "Rhythm"
+label = "*4 repeat"
+kind = "expr"
+body = '*${1:4}'
+
+[[snippet]]
+id = "mini-group"
+group = "Rhythm"
+label = "[a b] group"
+kind = "expr"
+body = '[${1:bd sd}]'
+
+[[snippet]]
+id = "mini-alternate"
+group = "Rhythm"
+label = "<a b> per bar"
+kind = "expr"
+body = '<${1:c3 eb3}>'
+
+[[snippet]]
+id = "mini-rest"
+group = "Rhythm"
+label = "~ rest"
+kind = "expr"
+body = '~'
+
+[[snippet]]
+id = "mini-euclid"
+group = "Rhythm"
+label = "(3,8) euclid"
+kind = "expr"
+body = '(${1:3},${2:8})'
+doc = "euclid"
+
+[[snippet]]
+id = "mini-drop"
+group = "Rhythm"
+label = "? random drop"
+kind = "expr"
+body = '?'
+
+[[snippet]]
+id = "mini-together"
+group = "Rhythm"
+label = ", together"
+kind = "expr"
+body = ', ${1:hh*8}'
+
+[[snippet]]
+id = "lpf"
+group = "Effects"
+label = "Low-pass"
+kind = "method"
+body = '.lpf(${1:800})'
+doc = "lpf"
+
+[[snippet]]
+id = "hpf"
+group = "Effects"
+label = "High-pass"
+kind = "method"
+body = '.hpf(${1:300})'
+doc = "hpf"
+
+[[snippet]]
+id = "room"
+group = "Effects"
+label = "Reverb"
+kind = "method"
+body = '.room(${1:.5})'
+doc = "room"
+
+[[snippet]]
+id = "delay"
+group = "Effects"
+label = "Delay"
+kind = "method"
+body = '.delay(${1:.4})'
+doc = "delay"
+
+[[snippet]]
+id = "distort"
+group = "Effects"
+label = "Distort"
+kind = "method"
+body = '.distort(${1:2})'
+doc = "distort"
+
+[[snippet]]
+id = "crush"
+group = "Effects"
+label = "Bit crush"
+kind = "method"
+body = '.crush(${1:6})'
+doc = "crush"
+
+[[snippet]]
+id = "gain"
+group = "Effects"
+label = "Gain"
+kind = "method"
+body = '.gain(${1:.8})'
+doc = "gain"
+
+[[snippet]]
+id = "pan"
+group = "Effects"
+label = "Pan"
+kind = "method"
+body = '.pan("${1:<.3 .7>}")'
+doc = "pan"
+
+[[snippet]]
+id = "adsr"
+group = "Effects"
+label = "Envelope"
+kind = "method"
+body = '.adsr("${1:.01:.2:.6:.3}")'
+doc = "adsr"
+
+[[snippet]]
+id = "every"
+group = "Variation"
+label = "Every n bars"
+kind = "method"
+body = '.every(${1:4}, ${2:rev})'
+doc = "every"
+
+[[snippet]]
+id = "sometimes"
+group = "Variation"
+label = "Sometimes"
+kind = "method"
+body = '.sometimes(x => x.${1:add(note(12))})'
+doc = "sometimes"
+
+[[snippet]]
+id = "degrade"
+group = "Variation"
+label = "Drop some"
+kind = "method"
+body = '.degradeBy(${1:.3})'
+doc = "degradeBy"
+
+[[snippet]]
+id = "jux"
+group = "Variation"
+label = "Stereo flip"
+kind = "method"
+body = '.jux(${1:rev})'
+doc = "jux"
+
+[[snippet]]
+id = "off"
+group = "Variation"
+label = "Echo octave up"
+kind = "method"
+body = '.off(${1:1/8}, x => x.${2:add(note(12))})'
+doc = "off"
+
+[[snippet]]
+id = "ply"
+group = "Variation"
+label = "Ply"
+kind = "method"
+body = '.ply("${1:<1 2>}")'
+doc = "ply"
+
+[[snippet]]
+id = "swing"
+group = "Variation"
+label = "Swing"
+kind = "method"
+body = '.swingBy(${1:1/3}, ${2:4})'
+doc = "swingBy"
+
+[[snippet]]
+id = "arrange"
+group = "Structure"
+label = "Arrange"
+kind = "track"
+track = "section"
+body = 'arrange([${1:8}, ${2:s("bd*4")}], [${3:8}, ${4:s("bd*4, hh*8")}])'
+doc = "arrange"
+
+[[snippet]]
+id = "mask"
+group = "Structure"
+label = "Silence some bars"
+kind = "method"
+body = '.mask("${1:<1 1 0 1>}")'
+doc = "mask"
+
+[[snippet]]
+id = "slider"
+group = "Live control"
+label = "Slider"
+kind = "expr"
+body = 'slider(${1:0.5}, ${2:0}, ${3:1})'
+doc = "slider"
+
+[[snippet]]
+id = "midi-out"
+group = "Output"
+label = "MIDI out"
+kind = "method"
+body = '.midi("${1:IAC Driver Bus 1}")'
+doc = "midi"

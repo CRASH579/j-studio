@@ -1,0 +1,6 @@
+# Select the system toolchain even when another cc appears first on PATH.
+[target.aarch64-apple-darwin]
+linker = "/usr/bin/cc"
+
+[env]
+CC = "/usr/bin/cc"
